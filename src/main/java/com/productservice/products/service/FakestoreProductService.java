@@ -6,7 +6,10 @@ import com.productservice.products.dtos.ProductResponseDtoFS;
 import com.productservice.products.exceptions.ProductNotPresentException;
 import com.productservice.products.models.Category;
 import com.productservice.products.models.Product;
+import com.productservice.products.repositories.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -23,6 +26,8 @@ public class FakestoreProductService implements IProductService{
 
     @Autowired
     private RedisTemplate<String, Long> redisTemplate;
+    @Autowired
+    private ProductRepository productRepository;
 
     @Override
     public Product getSingleProduct(Long id) throws ProductNotPresentException {
@@ -61,6 +66,15 @@ public class FakestoreProductService implements IProductService{
         }
 
         return output;
+    }
+
+    @Override
+    public Page<Product> getProductsContainingAName(String name, int pageSize, int startingElemIndex) {
+        Page<Product> productPage = productRepository.findAllByNameContaining(
+                name, PageRequest.of(startingElemIndex/ pageSize, pageSize)
+        );
+
+        return productPage;
     }
 
     private Product getProductFromResponseDTO(ProductResponseDtoFS response) {
