@@ -1,5 +1,6 @@
 package dev.naman.productservice.dtos;
 
+import dev.naman.productservice.security.JwtObject;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,4 +12,5 @@ public class CategoryDto {
     private String name;
 
     private List<ProductDto> products;
+
 }
