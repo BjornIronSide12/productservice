@@ -16,15 +16,10 @@ public class SpringSecurityConfig {
             throws Exception {
         http
                 .authorizeHttpRequests((authorize) -> authorize
-                        .requestMatchers("/products").hasAuthority("mentor")
-                        .requestMatchers("/products/{id}").authenticated()
-                        .anyRequest().permitAll()
+//                        .requestMatchers("/products").hasAuthority("admin")
+                        .anyRequest().authenticated()
                 )
-                .oauth2ResourceServer((oauth2) -> oauth2.jwt(
-                        jwtConfigurer -> {
-                            jwtConfigurer.jwtAuthenticationConverter(new CustomJwtAuthenticationConverter());
-                        }
-                ))
+                .oauth2ResourceServer((oauth2) -> oauth2.jwt(Customizer.withDefaults()))
                 // Form login handles the redirect to the login page from the
                 // authorization server filter chain
         ;
