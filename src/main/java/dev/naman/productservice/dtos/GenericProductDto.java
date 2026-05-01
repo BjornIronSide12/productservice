@@ -5,11 +5,9 @@ import dev.naman.productservice.models.Product;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.io.Serializable;
-
 @Getter
 @Setter
-public class GenericProductDto implements Serializable {
+public class GenericProductDto {
     private Long id;
     private String title;
     private String description;
